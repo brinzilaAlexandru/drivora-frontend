@@ -449,15 +449,55 @@ footer {
 }
 
 .footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
   text-align: right;
-}
 
-.footer-meta p {
-  margin-bottom: 0.25rem;
-}
+  & p {
+    margin: 0;
+  }
 
-.footer-meta a {
-  color: var(--color-primary-dark);
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.1rem;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: inset 0 -1px 0 var(--color-primary-light);
+    transition:
+      color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+
+    &::after {
+      content: "\2197";
+      color: var(--color-primary);
+      font-size: 0.78em;
+      transition: transform 180ms ease;
+    }
+
+    &:hover {
+      color: var(--color-primary);
+      box-shadow: inset 0 -0.45rem 0 var(--color-primary-soft);
+      transform: translateY(-1px);
+
+      &::after {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    &:focus-visible {
+      border-radius: 0.2rem;
+      outline: 2px solid var(--color-primary-light);
+      outline-offset: 3px;
+    }
+  }
 }
 
 .inventory-section {
@@ -1159,6 +1199,7 @@ footer {
   }
 
   .footer-meta {
+    align-items: flex-start;
     text-align: left;
   }
 
