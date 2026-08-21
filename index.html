@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Alexandru Brinzila">
+  <meta name="description" content="Browse the fictional Drivora Motors vehicle collection and request a test drive.">
+  <title>Cars | Drivora Motors</title>
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/global_vars.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="container header-content">
+        <a class="navbar-brand" href="index.html" aria-label="Drivora Motors home">
+          <img src="./img/drivora-logo.svg" alt="Drivora Motors" class="site-logo">
+        </a>
+
+        <div class="header-actions">
+          <a class="header-button" href="cars.html">Cars</a>
+          <a class="header-button" href="test-drive.html">Test Drive</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container position-relative">
+        <div class="row align-items-end min-vh-75">
+          <div class="col-lg-8">
+            <span class="fictional-badge">Student project · Fictional dealership</span>
+            <h1>Good cars.<br>Clear choices.</h1>
+            <p class="hero-copy">
+              A focused selection of inspected vehicles, presented with the details that actually matter.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-primary btn-lg" href="#available-cars">Browse cars</a>
+              <a class="btn btn-outline-light btn-lg" href="test-drive.html">Request a test drive</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dealership-summary" aria-label="Dealership highlights">
+      <div class="container">
+        <div class="row g-0">
+          <div class="col-4 summary-item">
+            <strong>12 months</strong>
+            <span>limited warranty</span>
+          </div>
+          <div class="col-4 summary-item">
+            <strong>40-point</strong>
+            <span>vehicle inspection</span>
+          </div>
+          <div class="col-4 summary-item">
+            <strong>Simple</strong>
+            <span>test-drive requests</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inventory-section" id="available-cars">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Current inventory</p>
+            <h2>Find your next car</h2>
+          </div>
+          <p class="section-intro">
+            Filter the collection by brand and budget. The live inventory will be connected to our API.
+          </p>
+        </div>
+
+        <form class="filter-panel" id="car-filter-form">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label" for="brand-filter">Brand</label>
+              <select class="form-select" id="brand-filter" name="brand">
+                <option value="">All brands</option>
+                <option value="BMW">BMW</option>
+                <option value="Mercedes-Benz">Mercedes-Benz</option>
+                <option value="Porsche">Porsche</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="price-filter">Maximum price</label>
+              <select class="form-select" id="price-filter" name="max_price">
+                <option value="">Any price</option>
+                <option value="30000">Up to €30,000</option>
+                <option value="50000">Up to €50,000</option>
+                <option value="75000">Up to €75,000</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <button class="btn btn-primary w-100" type="submit">Apply filters</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="loading-panel d-none" id="cars-loading" role="status" aria-live="polite">
+          <div class="spinner-border text-primary" aria-hidden="true"></div>
+          <span>Loading available cars...</span>
+        </div>
+
+        <div class="alert alert-danger d-none" id="cars-error" role="alert">
+          We could not load the cars. Please try again in a moment.
+        </div>
+
+        <div class="row g-4" id="cars-grid">
+          <div class="col-md-6 col-xl-4">
+            <article class="card car-card h-100">
+              <div class="car-image-wrapper">
+                <img src="./img/bmw-m4.jpg" class="card-img-top" alt="Blue BMW M4 parked outdoors">
+                <span class="badge car-status">Available</span>
+              </div>
+              <div class="card-body">
+                <div class="car-title-row">
+                  <div>
+                    <p class="car-brand">BMW</p>
+                    <h3 class="card-title">M4 Competition</h3>
+                  </div>
+                  <p class="car-price">€68,900</p>
+                </div>
+                <ul class="car-specs" aria-label="BMW M4 specifications">
+                  <li>2022</li>
+                  <li>Petrol</li>
+                  <li>31,400 km</li>
+                </ul>
+                <a class="btn btn-outline-primary w-100" href="test-drive.html?car=BMW-M4">Request this car</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <article class="card car-card h-100">
+              <div class="car-image-wrapper">
+                <img src="./img/mercedes-amg.jpg" class="card-img-top" alt="Dark Mercedes-AMG in a modern setting">
+                <span class="badge car-status">Available</span>
+              </div>
+              <div class="card-body">
+                <div class="car-title-row">
+                  <div>
+                    <p class="car-brand">Mercedes-Benz</p>
+                    <h3 class="card-title">AMG GT</h3>
+                  </div>
+                  <p class="car-price">€74,500</p>
+                </div>
+                <ul class="car-specs" aria-label="Mercedes AMG GT specifications">
+                  <li>2021</li>
+                  <li>Petrol</li>
+                  <li>27,800 km</li>
+                </ul>
+                <a class="btn btn-outline-primary w-100" href="test-drive.html?car=Mercedes-AMG-GT">Request this car</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <article class="card car-card h-100">
+              <div class="car-image-wrapper">
+                <img src="./img/porsche-911.jpg" class="card-img-top" alt="Grey Porsche 911 on an open road">
+                <span class="badge car-status">Available</span>
+              </div>
+              <div class="card-body">
+                <div class="car-title-row">
+                  <div>
+                    <p class="car-brand">Porsche</p>
+                    <h3 class="card-title">911 Carrera</h3>
+                  </div>
+                  <p class="car-price">€72,900</p>
+                </div>
+                <ul class="car-specs" aria-label="Porsche 911 Carrera specifications">
+                  <li>2020</li>
+                  <li>Petrol</li>
+                  <li>35,200 km</li>
+                </ul>
+                <a class="btn btn-outline-primary w-100" href="test-drive.html?car=Porsche-911">Request this car</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="inventory-more">
+          <a class="btn btn-primary btn-lg" href="cars.html">See more cars</a>
+        </div>
+
+        <div class="empty-state d-none" id="cars-empty">
+          <h3>No matching cars</h3>
+          <p>Try another brand or increase your maximum price.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="test-drive-cta">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <p class="eyebrow">See it for yourself</p>
+            <h2>A car should feel right, not just look right.</h2>
+          </div>
+          <a class="btn btn-light btn-lg" href="test-drive.html">Book a test drive</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <img src="./img/drivora-logo.svg" alt="Drivora Motors" class="footer-logo">
+        <p class="fictional-note">This is a fictional website created for an educational project.</p>
+      </div>
+
+      <div class="footer-meta">
+        <p>Page author: Alexandru Brinzila</p>
+        <p>
+          &copy; 2026
+          <a href="https://www.thomasmore.be" target="_blank" rel="noopener noreferrer">Thomas More</a>
+        </p>
+        <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Photography: Unsplash</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

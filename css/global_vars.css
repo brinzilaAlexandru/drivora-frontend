@@ -1,0 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap");
+
+:root {
+  --color-dark: #0b1320;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #60a5fa;
+  --color-primary-soft: #dbeafe;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-border: #dbe4ef;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-success: #15803d;
+  --color-error: #dc2626;
+  --font-heading: "Montserrat", Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --shadow-card: 0 14px 35px rgba(15, 23, 42, 0.09);
+}

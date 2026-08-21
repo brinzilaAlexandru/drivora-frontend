@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">Drivora Motors</title>
+
+  <desc id="logo-description">
+    Drivora Motors logo featuring a blue sports car silhouette
+  </desc>
+
+  <!-- Conturul principal al mașinii -->
+  <path d="
+      M78 105
+      C140 98 187 77 253 58
+      C310 41 382 39 431 55
+      C474 69 516 98 548 116
+      C610 117 669 126 706 153
+      C680 140 637 134 591 135
+      C568 135 551 137 534 141
+      C518 119 488 111 460 126
+      C448 132 439 142 433 154
+      H258
+      C250 135 226 122 198 122
+      C169 122 145 134 134 154
+      H93
+    " fill="none" stroke="#2563EB" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <!-- Geamurile -->
+  <path d="
+      M251 62
+      C300 48 367 47 416 61
+      C450 71 485 92 513 112
+      H354
+      C310 112 273 101 251 78
+      Z
+    " fill="#DBEAFE" stroke="#60A5FA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <!-- Linia laterală a caroseriei -->
+  <path d="M205 105 C250 104 292 114 344 120" fill="none" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"></path>
+
+  <!-- Roata din spate -->
+  <path d="
+      M153 153
+      C163 133 181 122 202 122
+      C224 122 242 134 251 153
+    " fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round"></path>
+
+  <!-- Roata din față -->
+  <path d="
+      M460 153
+      C470 132 489 121 511 121
+      C534 121 553 133 562 153
+    " fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round"></path>
+
+  <!-- Far -->
+  <path d="M610 134 L665 143 L642 148 L615 145 Z" fill="#2563EB"></path>
+
+  <!-- Numele principal -->
+  <text x="380" y="235" fill="#0B1320" font-family="Montserrat, Arial, sans-serif" font-size="67" font-weight="800" letter-spacing="6" text-anchor="middle" textLength="620" lengthAdjust="spacingAndGlyphs">
+    DRIVORA
+  </text>
+
+  <!-- Liniile decorative -->
+  <path d="M105 273 H245" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round"></path>
+
+  <path d="M515 273 H655" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round"></path>
+
+  <!-- Textul secundar -->
+  <text x="380" y="283" fill="#334155" font-family="Montserrat, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="8" text-anchor="middle" textLength="215" lengthAdjust="spacing">
+    MOTORS
+  </text>
+</svg>

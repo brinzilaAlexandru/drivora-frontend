@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Alexandru Brinzila">
+  <meta name="description" content="Browse and filter the fictional Drivora Motors vehicle catalog.">
+  <title>Car Catalog | Drivora Motors</title>
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/global_vars.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="cars-page">
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="container header-content">
+        <a class="navbar-brand" href="index.html" aria-label="Drivora Motors home">
+          <img src="./img/drivora-logo.svg" alt="Drivora Motors" class="site-logo">
+        </a>
+
+        <div class="header-actions">
+          <a class="header-button active" href="cars.html" aria-current="page">Cars</a>
+          <a class="header-button" href="test-drive.html">Test Drive</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="catalog-hero">
+      <div class="container">
+        <div class="catalog-heading-row">
+          <div>
+            <p class="eyebrow">Available vehicles</p>
+            <h1>Current stock</h1>
+            <p>Use the filters to compare our cars by brand, fuel type and price.</p>
+          </div>
+
+          <div class="stock-summary">
+            <strong>9</strong>
+            <span>vehicles listed</span>
+            <small>Antwerp showroom</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="container">
+        <div class="row g-4 g-xl-5 align-items-start">
+          <div class="col-lg-3">
+            <aside class="catalog-filters">
+              <div class="filter-heading">
+                <div>
+                  <p class="eyebrow">Refine results</p>
+                  <h2>Filters</h2>
+                </div>
+                <button class="filter-reset" type="reset" form="catalog-filter-form">Clear</button>
+              </div>
+
+              <form id="catalog-filter-form">
+                <fieldset class="filter-group">
+                  <legend>Brand</legend>
+
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" type="checkbox" value="BMW" id="brand-bmw">
+                    <label class="form-check-label" for="brand-bmw">BMW</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" type="checkbox" value="Mercedes-Benz" id="brand-mercedes">
+                    <label class="form-check-label" for="brand-mercedes">Mercedes-Benz</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" type="checkbox" value="Porsche" id="brand-porsche">
+                    <label class="form-check-label" for="brand-porsche">Porsche</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" type="checkbox" value="Audi" id="brand-audi">
+                    <label class="form-check-label" for="brand-audi">Audi</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" type="checkbox" value="Ferrari" id="brand-ferrari">
+                    <label class="form-check-label" for="brand-ferrari">Ferrari</label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="filter-group">
+                  <legend>Fuel type</legend>
+
+                  <div class="form-check">
+                    <input class="form-check-input fuel-filter" type="checkbox" value="Petrol" id="fuel-petrol">
+                    <label class="form-check-label" for="fuel-petrol">Petrol</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input fuel-filter" type="checkbox" value="Hybrid" id="fuel-hybrid">
+                    <label class="form-check-label" for="fuel-hybrid">Hybrid</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input fuel-filter" type="checkbox" value="Electric" id="fuel-electric">
+                    <label class="form-check-label" for="fuel-electric">Electric</label>
+                  </div>
+                </fieldset>
+
+                <div class="filter-group">
+                  <label class="filter-label" for="catalog-price-filter">Maximum price</label>
+                  <select class="form-select" id="catalog-price-filter">
+                    <option value="">Any price</option>
+                    <option value="45000">Up to €45,000</option>
+                    <option value="55000">Up to €55,000</option>
+                    <option value="70000">Up to €70,000</option>
+                    <option value="75000">Up to €75,000</option>
+                    <option value="150000">Up to €150,000</option>
+                  </select>
+                </div>
+              </form>
+            </aside>
+          </div>
+
+          <div class="col-lg-9">
+            <div class="catalog-toolbar">
+              <p id="catalog-count" aria-live="polite">6 cars</p>
+
+              <div>
+                <label for="catalog-sort">Sort by</label>
+                <select class="form-select" id="catalog-sort">
+                  <option value="featured">Featured</option>
+                  <option value="price-low">Price: low to high</option>
+                  <option value="price-high">Price: high to low</option>
+                  <option value="newest">Newest first</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="loading-panel d-none" id="catalog-loading" role="status" aria-live="polite">
+              <div class="spinner-border text-primary" aria-hidden="true"></div>
+              <span>Loading the catalog...</span>
+            </div>
+
+            <div class="alert alert-danger d-none" id="catalog-error" role="alert">
+              We could not load the catalog. Please try again in a moment.
+            </div>
+
+            <div class="row g-4" id="catalog-grid">
+              <div class="col-md-6 catalog-car" data-brand="BMW" data-fuel="Petrol" data-price="68900" data-year="2022">
+                <article class="card car-card h-100">
+                  <div class="car-image-wrapper">
+                    <img src="./img/bmw-m4.jpg" class="card-img-top" alt="Blue BMW M4 parked outdoors">
+                    <span class="badge car-status">Available</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="car-title-row">
+                      <div>
+                        <p class="car-brand">BMW</p>
+                        <h2 class="card-title">M4 Competition</h2>
+                      </div>
+                      <p class="car-price">€68,900</p>
+                    </div>
+                    <ul class="car-specs" aria-label="BMW M4 specifications">
+                      <li>2022</li>
+                      <li>Petrol</li>
+                      <li>31,400 km</li>
+                    </ul>
+                    <a class="btn btn-outline-primary w-100" href="test-drive.html?car=BMW-M4">Request a test drive</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 catalog-car" data-brand="Mercedes-Benz" data-fuel="Petrol" data-price="74500" data-year="2021">
+                <article class="card car-card h-100">
+                  <div class="car-image-wrapper">
+                    <img src="./img/mercedes-amg.jpg" class="card-img-top" alt="Dark Mercedes-AMG in a modern setting">
+                    <span class="badge car-status">Available</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="car-title-row">
+                      <div>
+                        <p class="car-brand">Mercedes-Benz</p>
+                        <h2 class="card-title">AMG GT</h2>
+                      </div>
+                      <p class="car-price">€74,500</p>
+                    </div>
+                    <ul class="car-specs" aria-label="Mercedes AMG GT specifications">
+                      <li>2021</li>
+                      <li>Petrol</li>
+                      <li>27,800 km</li>
+                    </ul>
+                    <a class="btn btn-outline-primary w-100" href="test-drive.html?car=Mercedes-AMG-GT">Request a test drive</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 catalog-car" data-brand="Porsche" data-fuel="Petrol" data-price="72900" data-year="2020">
+                <article class="card car-card h-100">
+                  <div class="car-image-wrapper">
+                    <img src="./img/porsche-911.jpg" class="card-img-top" alt="Grey Porsche 911 on an open road">
+                    <span class="badge car-status">Available</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="car-title-row">
+                      <div>
+                        <p class="car-brand">Porsche</p>
+                        <h2 class="card-title">911 Carrera</h2>
+                      </div>
+                      <p class="car-price">€72,900</p>
+                    </div>
+                    <ul class="car-specs" aria-label="Porsche 911 Carrera specifications">
+                      <li>2020</li>
+                      <li>Petrol</li>
+                      <li>35,200 km</li>
+                    </ul>
+                    <a class="btn btn-outline-primary w-100" href="test-drive.html?car=Porsche-911">Request a test drive</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 catalog-car" data-brand="Audi" data-fuel="Petrol" data-price="42900" data-year="2023">
+                <article class="card car-card h-100">
+                  <div class="car-image-wrapper">
+                    <img src="./img/audi-a5.jpg" class="card-img-top" alt="Modern Audi A5 on the road">
+                    <span class="badge car-status">Available</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="car-title-row">
+                      <div>
+                        <p class="car-brand">Audi</p>
+                        <h2 class="card-title">A5 Sportback</h2>
+                      </div>
+                      <p class="car-price">€42,900</p>
+                    </div>
+                    <ul class="car-specs" aria-label="Audi A5 specifications">
+                      <li>2023</li>
+                      <li>Petrol</li>
+                      <li>18,600 km</li>
+                    </ul>
+                    <a class="btn btn-outline-primary w-100" href="test-drive.html?car=Audi-A5">Request a test drive</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 catalog-car" data-brand="Mercedes-Benz" data-fuel="Hybrid" data-price="48600" data-year="2022">
+                <article class="card car-card h-100">
+                  <div class="car-image-wrapper">
+                    <img src="./img/mercedes-coupe.jpg" class="card-img-top" alt="Silver Mercedes-Benz coupe outdoors">
+                    <span class="badge car-status">Available</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="car-title-row">
+                      <div>
+                        <p class="car-brand">Mercedes-Benz</p>
+                        <h2 class="card-title">C 300 e</h2>
+                      </div>
+                      <p class="car-price">€48,600</p>
+                    </div>
+                    <ul class="car-specs" aria-label="Mercedes C 300 e specifications">
+                      <li>2022</li>
+                      <li>Hybrid</li>
+                      <li>24,100 km</li>
+                    </ul>
+                    <a class="btn btn-outline-primary w-100" href="test-drive.html?car=Mercedes-C300">Request a test drive</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 catalog-car" data-brand="BMW" data-fuel="Electric" data-price="54800" data-year="2023">
+                <article class="card car-card h-100">
+                  <div class="car-image-wrapper">
+                    <img src="./img/performance-car.jpg" class="card-img-top" alt="Modern performance car photographed outdoors">
+                    <span class="badge car-status">Available</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="car-title-row">
+                      <div>
+                        <p class="car-brand">BMW</p>
+                        <h2 class="card-title">i4 eDrive40</h2>
+                      </div>
+                      <p class="car-price">€54,800</p>
+                    </div>
+                    <ul class="car-specs" aria-label="BMW i4 specifications">
+                      <li>2023</li>
+                      <li>Electric</li>
+                      <li>16,900 km</li>
+                    </ul>
+                    <a class="btn btn-outline-primary w-100" href="test-drive.html?car=BMW-i4">Request a test drive</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 catalog-car catalog-car-extra d-none" data-brand="Mercedes-Benz" data-fuel="Petrol" data-price="66500" data-year="2020">
+                <article class="card car-card h-100">
+                  <div class="car-image-wrapper">
+                    <img src="./img/volvo-xc60.jpg" class="card-img-top" alt="Red Mercedes-AMG GT R on a country road">
+                    <span class="badge car-status">Available</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="car-title-row">
+                      <div>
+                        <p class="car-brand">Mercedes-Benz</p>
+                        <h2 class="card-title">AMG GT R</h2>
+                      </div>
+                      <p class="car-price">€66,500</p>
+                    </div>
+                    <ul class="car-specs" aria-label="Mercedes AMG GT R specifications">
+                      <li>2020</li>
+                      <li>Petrol</li>
+                      <li>38,700 km</li>
+                    </ul>
+                    <a class="btn btn-outline-primary w-100" href="test-drive.html?car=Mercedes-AMG-GTR">Request a test drive</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 catalog-car catalog-car-extra d-none" data-brand="BMW" data-fuel="Petrol" data-price="52400" data-year="2019">
+                <article class="card car-card h-100">
+                  <div class="car-image-wrapper">
+                    <img src="./img/bmw-3-series.jpg" class="card-img-top" alt="Grey BMW M4 photographed at sunset">
+                    <span class="badge car-status">Available</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="car-title-row">
+                      <div>
+                        <p class="car-brand">BMW</p>
+                        <h2 class="card-title">M4 Coupé</h2>
+                      </div>
+                      <p class="car-price">€52,400</p>
+                    </div>
+                    <ul class="car-specs" aria-label="BMW M4 Coupe specifications">
+                      <li>2019</li>
+                      <li>Petrol</li>
+                      <li>46,200 km</li>
+                    </ul>
+                    <a class="btn btn-outline-primary w-100" href="test-drive.html?car=BMW-M4-Coupe">Request a test drive</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6 catalog-car catalog-car-extra d-none" data-brand="Ferrari" data-fuel="Petrol" data-price="149900" data-year="2014">
+                <article class="card car-card h-100">
+                  <div class="car-image-wrapper">
+                    <img src="./img/red-sports-car.jpg" class="card-img-top" alt="Orange Ferrari 458 Italia driving through a city">
+                    <span class="badge car-status">Available</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="car-title-row">
+                      <div>
+                        <p class="car-brand">Ferrari</p>
+                        <h2 class="card-title">458 Italia</h2>
+                      </div>
+                      <p class="car-price">€149,900</p>
+                    </div>
+                    <ul class="car-specs" aria-label="Ferrari 458 Italia specifications">
+                      <li>2014</li>
+                      <li>Petrol</li>
+                      <li>29,800 km</li>
+                    </ul>
+                    <a class="btn btn-outline-primary w-100" href="test-drive.html?car=Ferrari-458">Request a test drive</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="catalog-load-more" id="catalog-load-more">
+              <p id="catalog-progress">Showing 6 of 9 vehicles</p>
+              <button class="btn btn-primary btn-lg" type="button" id="load-more-cars">
+                <span>See more cars</span>
+                <span class="spinner-border spinner-border-sm d-none" id="load-more-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="catalog-empty d-none" id="catalog-empty">
+              <h2>No matching cars</h2>
+              <p>Clear a filter or increase your maximum price to see more vehicles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <img src="./img/drivora-logo.svg" alt="Drivora Motors" class="footer-logo">
+        <p class="fictional-note">This is a fictional website created for an educational project.</p>
+      </div>
+
+      <div class="footer-meta">
+        <p>Page author: Alexandru Brinzila</p>
+        <p>
+          &copy; 2026
+          <a href="https://www.thomasmore.be" target="_blank" rel="noopener noreferrer">Thomas More</a>
+        </p>
+        <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Photography: Unsplash</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/cars.js"></script>
+</body>
+</html>
