@@ -8,10 +8,11 @@ Frontend for the Drivora Motors individual retake project.
 - GitHub: brinzilaAlexandru
 - Class: ACS-202
 
-## Pages
+## Netlify link
 
-- `index.html` displays featured vehicles.
-- `cars.html` displays the catalog with filters and pagination.
-- `test-drive.html` submits test-drive requests.
+https://drivora-motors.netlify.app/
 
-The API address is configured in `js/api.js`.
+
+## Github Repo
+
+https://github.com/brinzilaAlexandru/drivora-frontend
