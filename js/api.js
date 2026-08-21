@@ -1,4 +1,4 @@
-export const API_BASE_URL = "https://drivora-backend.vercel.app/";
+export const API_BASE_URL = "https://drivora-backend.vercel.app/api";
 
 const request = async (path, options = {}) => {
   const response = await fetch(`${API_BASE_URL}${path}`, options);
