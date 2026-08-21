@@ -1201,6 +1201,10 @@ footer {
   }
 
   .test-drive-page {
+    & .test-drive-hero .row {
+      --bs-gutter-x: 1.5rem !important;
+    }
+
     & .test-drive-hero {
       padding-block: 4rem;
 

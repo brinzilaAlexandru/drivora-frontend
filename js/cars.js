@@ -1,77 +1,105 @@
+import { getCars } from "./api.js";
+import { createCarColumn } from "./car-view.js";
+
+const pageSize = 6;
 const filterForm = document.querySelector("#catalog-filter-form");
 const priceFilter = document.querySelector("#catalog-price-filter");
 const sortSelect = document.querySelector("#catalog-sort");
 const catalogGrid = document.querySelector("#catalog-grid");
 const catalogCount = document.querySelector("#catalog-count");
+const stockCount = document.querySelector("#stock-count");
 const emptyState = document.querySelector("#catalog-empty");
+const loadingPanel = document.querySelector("#catalog-loading");
+const errorPanel = document.querySelector("#catalog-error");
 const loadMorePanel = document.querySelector("#catalog-load-more");
 const loadMoreButton = document.querySelector("#load-more-cars");
 const loadMoreSpinner = document.querySelector("#load-more-spinner");
 const catalogProgress = document.querySelector("#catalog-progress");
-const carCards = Array.from(document.querySelectorAll(".catalog-car"));
-let extraCarsLoaded = false;
+let loadedCars = [];
+let hasMoreCars = false;
+let filterTimer;
 
 const getSelectedValues = (selector) => {
   return Array.from(document.querySelectorAll(`${selector}:checked`)).map((input) => input.value);
 };
 
-const sortCards = (visibleCards) => {
-  const sortValue = sortSelect.value;
-  const sortedCards = [...visibleCards];
-
-  if (sortValue === "price-low") {
-    sortedCards.sort((first, second) => Number(first.dataset.price) - Number(second.dataset.price));
-  }
-
-  if (sortValue === "price-high") {
-    sortedCards.sort((first, second) => Number(second.dataset.price) - Number(first.dataset.price));
-  }
-
-  if (sortValue === "newest") {
-    sortedCards.sort((first, second) => Number(second.dataset.year) - Number(first.dataset.year));
-  }
-
-  sortedCards.forEach((card) => catalogGrid.append(card));
-};
-
-const updateCatalog = () => {
-  const selectedBrands = getSelectedValues(".brand-filter");
-  const selectedFuelTypes = getSelectedValues(".fuel-filter");
-  const maximumPrice = priceFilter.value ? Number(priceFilter.value) : Infinity;
-  const filtersActive = selectedBrands.length > 0 || selectedFuelTypes.length > 0 || priceFilter.value !== "";
-
-  const visibleCards = carCards.filter((card) => {
-    const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(card.dataset.brand);
-    const matchesFuel = selectedFuelTypes.length === 0 || selectedFuelTypes.includes(card.dataset.fuel);
-    const matchesPrice = Number(card.dataset.price) <= maximumPrice;
-    const isExtraCar = card.classList.contains("catalog-car-extra");
-    const canShowExtraCar = extraCarsLoaded || filtersActive || !isExtraCar;
-    const isVisible = matchesBrand && matchesFuel && matchesPrice && canShowExtraCar;
-
-    card.classList.toggle("d-none", !isVisible);
-    return isVisible;
+const getQueryParameters = (offset) => {
+  const parameters = new URLSearchParams({
+    limit: String(pageSize + 1),
+    offset: String(offset),
   });
 
-  sortCards(visibleCards);
-  catalogCount.textContent = `${visibleCards.length} ${visibleCards.length === 1 ? "car" : "cars"}`;
-  catalogProgress.textContent = `Showing ${visibleCards.length} of ${carCards.length} vehicles`;
-  emptyState.classList.toggle("d-none", visibleCards.length !== 0);
-  loadMorePanel.classList.toggle("d-none", extraCarsLoaded || filtersActive);
+  getSelectedValues(".brand-filter").forEach((brand) => parameters.append("brand", brand));
+  getSelectedValues(".fuel-filter").forEach((fuel) => parameters.append("fuel", fuel));
+
+  if (priceFilter.value) {
+    parameters.set("max_price", priceFilter.value);
+  }
+
+  return parameters;
 };
 
-loadMoreButton.addEventListener("click", () => {
+const getSortedCars = () => {
+  const cars = [...loadedCars];
+
+  if (sortSelect.value === "price-low") {
+    cars.sort((first, second) => first.price - second.price);
+  } else if (sortSelect.value === "price-high") {
+    cars.sort((first, second) => second.price - first.price);
+  } else if (sortSelect.value === "newest") {
+    cars.sort((first, second) => second.model_year - first.model_year);
+  }
+
+  return cars;
+};
+
+const renderCatalog = () => {
+  const sortedCars = getSortedCars();
+  catalogGrid.replaceChildren(...sortedCars.map((car) => createCarColumn(car)));
+  catalogCount.textContent = `${sortedCars.length} ${sortedCars.length === 1 ? "car" : "cars"}`;
+  stockCount.textContent = sortedCars.length;
+  catalogProgress.textContent = `Showing ${sortedCars.length} vehicles`;
+  emptyState.classList.toggle("d-none", sortedCars.length !== 0);
+  loadMorePanel.classList.toggle("d-none", !hasMoreCars || sortedCars.length === 0);
+};
+
+const loadCars = async (reset = false) => {
+  loadingPanel.classList.remove("d-none");
+  errorPanel.classList.add("d-none");
   loadMoreButton.disabled = true;
   loadMoreSpinner.classList.remove("d-none");
 
-  setTimeout(() => {
-    extraCarsLoaded = true;
+  try {
+    const offset = reset ? 0 : loadedCars.length;
+    const responseCars = await getCars(getQueryParameters(offset));
+    hasMoreCars = responseCars.length > pageSize;
+    const nextCars = responseCars.slice(0, pageSize);
+    loadedCars = reset ? nextCars : [...loadedCars, ...nextCars];
+    renderCatalog();
+  } catch (error) {
+    if (reset) {
+      loadedCars = [];
+      renderCatalog();
+    }
+    errorPanel.classList.remove("d-none");
+  } finally {
+    loadingPanel.classList.add("d-none");
     loadMoreButton.disabled = false;
     loadMoreSpinner.classList.add("d-none");
-    updateCatalog();
-  }, 350);
+  }
+};
+
+filterForm.addEventListener("input", () => {
+  window.clearTimeout(filterTimer);
+  filterTimer = window.setTimeout(() => loadCars(true), 250);
 });
 
-filterForm.addEventListener("input", updateCatalog);
-filterForm.addEventListener("reset", () => setTimeout(updateCatalog));
-sortSelect.addEventListener("change", updateCatalog);
-updateCatalog();
+filterForm.addEventListener("reset", () => {
+  window.setTimeout(() => loadCars(true));
+});
+
+sortSelect.addEventListener("change", renderCatalog);
+loadMoreButton.addEventListener("click", () => loadCars());
+
+catalogGrid.replaceChildren();
+loadCars(true);
